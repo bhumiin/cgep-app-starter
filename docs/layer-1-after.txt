@@ -1,0 +1,63 @@
+== S3 encryption ==
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms",
+                    "KMSMasterKeyID": "arn:aws:kms:us-east-2:466027580430:key/c0afba53-f89b-486e-9ace-c700f97c5a69"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+== S3 versioning ==
+{
+    "Status": "Enabled"
+}
+== DynamoDB SSE ==
+{
+    "Status": "ENABLED",
+    "SSEType": "KMS",
+    "KMSMasterKeyArn": "arn:aws:kms:us-east-2:466027580430:key/c0afba53-f89b-486e-9ace-c700f97c5a69"
+}
+== CloudTrail ==
+[
+    {
+        "Name": "acme-health-intake-trail",
+        "Multi": true,
+        "Validation": true
+    }
+]
+== Lambda ==
+{
+    "Vpc": [
+        "subnet-0b9e05dc80287efe8",
+        "subnet-0f50b8e44f3a73374"
+    ],
+    "DLQ": "arn:aws:sqs:us-east-2:466027580430:acme-health-intake-intake-dlq-4b18fa22",
+    "Tracing": "Active"
+}
+== Vault Object Lock ==
+{
+    "ObjectLockConfiguration": {
+        "ObjectLockEnabled": "Enabled",
+        "Rule": {
+            "DefaultRetention": {
+                "Mode": "GOVERNANCE",
+                "Days": 30
+            }
+        }
+    }
+}
+== KMS rotation ==
+{
+    "Rotation": null,
+    "Window": null
+}
